@@ -11,6 +11,7 @@
 
 I am İclal Gül, a recent Software Engineering graduate passionate about developing **AI and security-based systems tailored for the defense industry**. I combine technical expertise with strategic thinking to deliver solution-oriented projects and continuously grow as a developer.
 
+💻 Düzce University @ Computer Engineering MSc (Thesis)
 🎓 Software Engineering @ Mehmet Akif Ersoy University  
 🛡️ SOC & SIEM Cybersecurity Intern @ OYAK Cement  
 🚀 Avionics Software Intern @ Simsoft
