@@ -3,11 +3,15 @@
  "won": 0,
  "pilots": {
   "icloolg": {
-   "fires": 0,
-   "scans": 3
+   "fires": 1,
+   "scans": 4
   }
  },
  "log": [
+  [
+   "icloolg",
+   "put out a fire in C3"
+  ],
   [
    "icloolg",
    "scanned D3"
@@ -15,10 +19,6 @@
   [
    "icloolg",
    "scanned A4"
-  ],
-  [
-   "icloolg",
-   "scanned A1"
   ]
  ],
  "fires": [
@@ -29,6 +29,7 @@
  "scanned": [
   "A1",
   "A4",
-  "D3"
+  "D3",
+  "C3"
  ]
 }
