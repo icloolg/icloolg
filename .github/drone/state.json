@@ -4,10 +4,14 @@
  "pilots": {
   "icloolg": {
    "fires": 0,
-   "scans": 2
+   "scans": 3
   }
  },
  "log": [
+  [
+   "icloolg",
+   "scanned D3"
+  ],
   [
    "icloolg",
    "scanned A4"
@@ -24,6 +28,7 @@
  ],
  "scanned": [
   "A1",
-  "A4"
+  "A4",
+  "D3"
  ]
 }
