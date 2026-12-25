@@ -7,6 +7,24 @@ FONT = "font-family=\"'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,
 W, H = 1200, 460
 
 
+SNOW = True  # set to False when winter is over
+
+
+def snow(w, h, count):
+    """Looping snowfall. The negative delays spread the flakes out from the first frame."""
+    if not SNOW:
+        return ""
+    r = random.Random(7)
+    flakes = ""
+    for _ in range(count):
+        size, y = r.uniform(1.5, 4.5), r.random()
+        secs = 34 / (size + 1.2)
+        flakes += (f'<circle class="sn" cx="{r.uniform(0, w):.0f}" r="{size:.1f}" opacity="{.4 + size / 9:.2f}" '
+                   f'style="transform:translateY({y * h:.0f}px);animation-duration:{secs:.1f}s;animation-delay:-{y * secs:.1f}s"/>')
+    return (f'<style>.sn{{animation:sn linear infinite}}@keyframes sn{{from{{transform:translate(-12px,-8px)}}50%{{transform:translate(14px,{h / 2:.0f}px)}}'
+            f'to{{transform:translate(-6px,{h + 8}px)}}}}@media (prefers-reduced-motion:reduce){{.sn{{animation:none}}}}</style><g fill="#fff">{flakes}</g>')
+
+
 def ridge(seed, base, amp):
     r = random.Random(seed)
     waves = [(amp / k, r.uniform(.6, 1.2) * k, r.uniform(0, 6.3)) for k in (1, 2, 4, 9, 17)]
@@ -20,6 +38,9 @@ def hero():
         d, pts = ridge(seed, base, amp)
         tops.append(pts)
         layers.append(f'<path d="{d}" fill="{col}"/>')
+        if SNOW:
+            cap = " ".join(f"{x} {y + 2:.0f}" for x, y in pts)
+            layers.append(f'<path d="M{cap}" fill="none" stroke="#f3eefc" stroke-width="{3 + len(tops) * 1.5}" stroke-linejoin="round" opacity="{.25 + len(tops) * .17:.2f}"/>')
     # x, ridge index, label, animation delay
     targets = [(640, 1, "backend", 0), (850, 2, "computer vision", 2), (1060, 1, "security", 4)]
     marks = []
@@ -57,6 +78,7 @@ def hero():
 <rect x="-20" y="62" width="40" height="22" rx="8" fill="#f3eefc"/><circle cy="84" r="7" fill="#fca50a"/>
 <g transform="translate(-44 56)"><rect class="rot" x="-28" y="-2" width="56" height="4" rx="2" fill="#b9a9d9"/></g><g transform="translate(44 56)"><rect class="rot" x="-28" y="-2" width="56" height="4" rx="2" fill="#b9a9d9"/></g>
 </g></g>
+{snow(W, H, 70)}
 <text x="56" y="140" font-size="104" font-weight="700" letter-spacing="-3" fill="#fff">İclal Gül</text>
 <text x="60" y="196" font-size="34" fill="#e3d8f5">Software engineer who teaches</text>
 <text x="60" y="238" font-size="34" fill="#e3d8f5">machines to see</text>

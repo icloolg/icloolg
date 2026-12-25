@@ -28,6 +28,10 @@ Click a card to open the project.
 
 </details>
 
+## My year on GitHub
+
+<img src="assets/contributions.svg" width="100%" alt="A drone flies over my GitHub contribution calendar and lights up each day I contributed.">
+
 ## Experience
 
 - **Avionics software intern, Simsoft.** Worked with [TCP client-server communication in Java](https://github.com/icloolg/Simsoft-Intern).
