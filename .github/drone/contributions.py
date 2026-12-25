@@ -2,7 +2,7 @@
 
 Reads the public contribution calendar, so it needs no token.
 """
-import re, sys, urllib.request
+import hashlib, re, sys, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -75,4 +75,10 @@ def draw(days, total):
 
 
 if __name__ == "__main__":
-    OUT.write_text(draw(*fetch()), encoding="utf-8")
+    svg = draw(*fetch())
+    OUT.write_text(svg, encoding="utf-8")
+    # A new address for every new image, so browsers never show a cached old one.
+    readme = OUT.parents[1] / "README.md"
+    version = hashlib.sha256(svg.encode()).hexdigest()[:8]
+    text = re.sub(r"contributions\.svg(\?v=\w+)?", f"contributions.svg?v={version}", readme.read_text(encoding="utf-8"))
+    readme.write_text(text, encoding="utf-8")
