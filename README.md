@@ -30,7 +30,7 @@ Click a card to open the project.
 
 ## My year on GitHub
 
-<img src="assets/contributions-07f30e7e.svg" width="100%" alt="A drone flies over my GitHub contribution calendar and lights up each day I contributed.">
+<img src="assets/contributions-5696bdf4.svg" width="100%" alt="A drone flies over my GitHub contribution calendar and lights up each day I contributed.">
 
 ## Experience
 

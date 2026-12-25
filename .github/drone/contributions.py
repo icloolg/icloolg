@@ -11,7 +11,7 @@ from make_art import snow
 USER = "icloolg"
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
 HEAT = {1: "#a82e5f", 2: "#dd513a", 3: "#fb9b06", 4: "#fcef6e"}
-PITCH, LEFT, TOP = 17, 36, 110
+PITCH, LEFT, TOP = 17, 36, 76
 
 
 def fetch():
@@ -20,13 +20,12 @@ def fetch():
     days = []
     for tag in re.findall(r"<td[^>]*data-date[^>]*>", html):
         days.append((date.fromisoformat(re.search(r'data-date="([\d-]+)"', tag)[1]), int(re.search(r'data-level="(\d)"', tag)[1])))
-    total = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
-    if len(days) < 300 or not total:
+    if len(days) < 300:
         sys.exit("Could not read the contribution calendar; keeping the old image.")
-    return sorted(days), total[1]
+    return sorted(days)
 
 
-def draw(days, total):
+def draw(days):
     first = days[0][0]
     offset = (first.weekday() + 1) % 7  # weeks start on Sunday
     cells = []
@@ -62,12 +61,11 @@ def draw(days, total):
             months.append(f'<text x="{x}" y="{TOP - 12}" font-size="14" fill="#b9a9d9">{day:%b}</text>')
             last = x
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
-<title>A drone scanning {total} contributions from the last year</title>
+<title>A drone scanning my contributions from the last year</title>
 <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcffa4" stop-opacity=".2"/><stop offset="1" stop-color="#fcffa4" stop-opacity=".75"/></linearGradient></defs>
 <style>.c,.d{{animation-duration:{total_time:.1f}s;animation-iteration-count:infinite}}.d{{animation-name:d;animation-timing-function:ease-in-out}}@keyframes d{{{"".join(frames)}}}{"".join(css)}@media (prefers-reduced-motion:reduce){{.c,.d{{animation:none}}.d{{transform:translate({end[1] + 7}px,{end[2] + 7}px)}}}}</style>
 <rect width="{width}" height="{height}" rx="14" fill="#0d0829"/>
 {snow(width, height, 40)}
-<text x="{LEFT}" y="44" font-size="25" font-weight="700" fill="#fff">{total} contributions in the last year</text>
 {"".join(months)}
 {"".join(body)}
 <g class="d"><path d="M-3-36L-11 9H11L3-36Z" fill="url(#b)"/><path d="M-19-46H19M-19-46V-51M19-46V-51M-29-52H-9M9-52H29" fill="none" stroke="#f3eefc" stroke-width="3" stroke-linecap="round"/><rect x="-10" y="-50" width="20" height="12" rx="4" fill="#f3eefc"/><circle cy="-38" r="4" fill="#fca50a"/></g>
@@ -75,7 +73,7 @@ def draw(days, total):
 
 
 if __name__ == "__main__":
-    svg = draw(*fetch())
+    svg = draw(fetch())
     # Name the file after its content, so browsers never show a cached old one.
     # (GitHub drops query strings such as ?v=2 when it serves images.)
     name = f"contributions-{hashlib.sha256(svg.encode()).hexdigest()[:8]}.svg"
