@@ -1,0 +1,12 @@
+{
+ "mission": 1,
+ "won": 0,
+ "pilots": {},
+ "log": [],
+ "fires": [
+  "F2",
+  "H2",
+  "C3"
+ ],
+ "scanned": []
+}
