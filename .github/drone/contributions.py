@@ -1,4 +1,4 @@
-"""Draws assets/contributions.svg: a drone scanning the last year of contributions.
+"""Draws assets/contributions-<hash>.svg: a drone scanning the last year of contributions.
 
 Reads the public contribution calendar, so it needs no token.
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 from make_art import snow
 
 USER = "icloolg"
-OUT = Path(__file__).resolve().parents[2] / "assets" / "contributions.svg"
+ASSETS = Path(__file__).resolve().parents[2] / "assets"
 HEAT = {1: "#a82e5f", 2: "#dd513a", 3: "#fb9b06", 4: "#fcef6e"}
 PITCH, LEFT, TOP = 17, 36, 110
 
@@ -76,9 +76,12 @@ def draw(days, total):
 
 if __name__ == "__main__":
     svg = draw(*fetch())
-    OUT.write_text(svg, encoding="utf-8")
-    # A new address for every new image, so browsers never show a cached old one.
-    readme = OUT.parents[1] / "README.md"
-    version = hashlib.sha256(svg.encode()).hexdigest()[:8]
-    text = re.sub(r"contributions\.svg(\?v=\w+)?", f"contributions.svg?v={version}", readme.read_text(encoding="utf-8"))
+    # Name the file after its content, so browsers never show a cached old one.
+    # (GitHub drops query strings such as ?v=2 when it serves images.)
+    name = f"contributions-{hashlib.sha256(svg.encode()).hexdigest()[:8]}.svg"
+    for old in ASSETS.glob("contributions*.svg"):
+        old.unlink()
+    (ASSETS / name).write_text(svg, encoding="utf-8")
+    readme = ASSETS.parent / "README.md"
+    text = re.sub(r"assets/contributions[^\"]*", f"assets/{name}", readme.read_text(encoding="utf-8"))
     readme.write_text(text, encoding="utf-8")
