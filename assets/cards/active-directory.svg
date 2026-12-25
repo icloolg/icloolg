@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<style>.p{stroke-dasharray:26 400;animation:p 3s linear infinite}@keyframes p{from{stroke-dashoffset:26}to{stroke-dashoffset:-300}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<clipPath id="c"><rect width="400" height="230" rx="14"/></clipPath>
+<g clip-path="url(#c)"><rect width="400" height="230" fill="#1b0c41"/><g><path d="M60 70L150 32" stroke="#6b45a8" stroke-width="3"/><path d="M60 70L150 108" stroke="#6b45a8" stroke-width="3"/><path d="M150 32L250 70" stroke="#6b45a8" stroke-width="3"/><path d="M150 108L250 70" stroke="#6b45a8" stroke-width="3"/><path d="M250 70L340 34" stroke="#6b45a8" stroke-width="3"/><path d="M250 70L340 106" stroke="#6b45a8" stroke-width="3"/><path class="p" d="M60 70L150 32L250 70L340 106" fill="none" stroke="#fbd324" stroke-width="5"/><circle cx="60" cy="70" r="13" fill="#fb9b06"/><circle cx="150" cy="32" r="13" fill="#b9a9d9"/><circle cx="150" cy="108" r="13" fill="#b9a9d9"/><circle cx="250" cy="70" r="13" fill="#fb9b06"/><circle cx="340" cy="34" r="13" fill="#b9a9d9"/><circle cx="340" cy="106" r="13" fill="#b9a9d9"/></g>
+<rect y="140" width="400" height="90" fill="#0d0829"/>
+<text x="20" y="176" font-size="25" font-weight="700" fill="#fff">Active Directory attacks</text>
+<text x="20" y="206" font-size="17" fill="#d6c8ee">LLMNR spoofing lab notes</text></g></svg>

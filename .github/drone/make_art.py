@@ -75,7 +75,44 @@ def tiles():
     tile("out", "#0f766e", '<path d="M28 52L44 68L74 34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
+def card(name, title, desc, css, art):
+    (OUT / "cards").mkdir(parents=True, exist_ok=True)
+    (OUT / "cards" / f"{name}.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230" {FONT}>
+<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<clipPath id="c"><rect width="400" height="230" rx="14"/></clipPath>
+<g clip-path="url(#c)"><rect width="400" height="230" fill="#1b0c41"/><g>{art}</g>
+<rect y="140" width="400" height="90" fill="#0d0829"/>
+<text x="20" y="176" font-size="25" font-weight="700" fill="#fff">{title}</text>
+<text x="20" y="206" font-size="17" fill="#d6c8ee">{desc}</text></g></svg>''', encoding="utf-8")
+
+
+def cards():
+    heat = ["#2d0f52", "#6a176e", "#a82e5f", "#dd513a", "#fb9b06", "#fbd324"]
+    px = "".join(
+        f'<rect x="{x * 20}" y="{y * 20}" width="20" height="20" fill="{heat[max(0, 5 - int(math.hypot(x - 9.5, (y - 3) * 1.4) / 1.5))]}"/>'
+        for x in range(20) for y in range(7))
+    card("image-lab", "Image Processing Lab", "PyQt5 app for filters and panoramas",
+         ".s{animation:s 5s ease-in-out infinite alternate}@keyframes s{to{transform:translateX(330px)}}",
+         px + '<g class="s"><rect x="30" width="10" height="140" fill="#fff" opacity=".25"/><rect x="34" width="3" height="140" fill="#fff"/></g>')
+    dots = "".join(f'<circle cx="{200 + r * math.cos(a):.0f}" cy="{70 + .55 * r * math.sin(a):.0f}" r="3" fill="#fb9b06"/>'
+                   for a, r in ((i * math.pi / 18, 96 + 14 * math.sin(i * 1.7)) for i in range(36)))
+    card("ros2", "ROS 2 and TurtleBot3", "Simulation setup and fixes, in Turkish",
+         ".w{transform-origin:200px 70px;animation:w 4s linear infinite}@keyframes w{to{transform:rotate(360deg)}}",
+         f'<g class="w"><path d="M200 70L320 40A124 124 0 0 1 320 100Z" fill="#fbd324" opacity=".3"/></g>{dots}<circle cx="200" cy="70" r="17" fill="#f3eefc"/><circle cx="200" cy="70" r="7" fill="#cf4446"/>')
+    nodes = [(60, 70), (150, 32), (150, 108), (250, 70), (340, 34), (340, 106)]
+    links = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5)]
+    lines = "".join(f'<path d="M{nodes[a][0]} {nodes[a][1]}L{nodes[b][0]} {nodes[b][1]}" stroke="#6b45a8" stroke-width="3"/>' for a, b in links)
+    dotn = "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="{"#fb9b06" if i in (0, 3) else "#b9a9d9"}"/>' for i, (x, y) in enumerate(nodes))
+    card("active-directory", "Active Directory attacks", "LLMNR spoofing lab notes",
+         ".p{stroke-dasharray:26 400;animation:p 3s linear infinite}@keyframes p{from{stroke-dashoffset:26}to{stroke-dashoffset:-300}}",
+         f'{lines}<path class="p" d="M60 70L150 32L250 70L340 106" fill="none" stroke="#fbd324" stroke-width="5"/>{dotn}')
+    card("shell", "Shell lessons", "Read them in your browser, in Turkish",
+         ".b{animation:b 1s steps(2,jump-none) infinite}@keyframes b{to{opacity:0}}",
+         '<g font-family="Consolas,Menlo,monospace" font-size="21"><text x="24" y="42" fill="#fbd324">$ cat log | grep fire | wc -l</text><text x="24" y="74" fill="#f3eefc">3</text><text x="24" y="106" fill="#fbd324">$</text></g><rect class="b" x="46" y="89" width="12" height="21" fill="#f3eefc"/>')
+
+
 if __name__ == "__main__":
     (OUT / "tiles").mkdir(parents=True, exist_ok=True)
     hero()
     tiles()
+    cards()

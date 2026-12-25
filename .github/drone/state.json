@@ -1,35 +1,12 @@
 {
  "mission": 1,
  "won": 0,
- "pilots": {
-  "icloolg": {
-   "fires": 1,
-   "scans": 4
-  }
- },
- "log": [
-  [
-   "icloolg",
-   "put out a fire in C3"
-  ],
-  [
-   "icloolg",
-   "scanned D3"
-  ],
-  [
-   "icloolg",
-   "scanned A4"
-  ]
- ],
+ "pilots": {},
+ "log": [],
  "fires": [
-  "F2",
-  "H2",
-  "C3"
+  "H3",
+  "E2",
+  "A4"
  ],
- "scanned": [
-  "A1",
-  "A4",
-  "D3",
-  "C3"
- ]
+ "scanned": []
 }
